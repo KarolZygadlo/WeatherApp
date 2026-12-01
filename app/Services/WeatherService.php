@@ -13,9 +13,10 @@ class WeatherService
     /**
      * @throws RequestException
      */
-    public function getWeatherByCity(string $city): Object
+    public function getWeatherByCity(string $city): object
     {
         $response = Http::get("https://wttr.in/" . $city . "?format=j1")->throw();
+
         return WeatherData::fromArray($response->json("current_condition"));
     }
 }

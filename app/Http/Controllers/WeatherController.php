@@ -8,7 +8,6 @@ use App\Http\Requests\WeatherRequest;
 use App\Services\CookieService;
 use App\Services\WeatherService;
 use Illuminate\Http\RedirectResponse;
-
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\View\View;
 
@@ -17,6 +16,7 @@ class WeatherController extends Controller
     public function index(): View
     {
         $user_bookmarks = json_decode(Cookie::get("bookmarks") ?: "[]");
+
         return view("home", compact(["user_bookmarks"]));
     }
 
